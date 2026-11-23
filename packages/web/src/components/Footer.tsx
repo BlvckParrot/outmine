@@ -53,6 +53,15 @@ export function Footer() {
             BlvckParrot
           </a>
         </span>
+        <span aria-hidden>·</span>
+        <a
+          href="https://voidoverflow.dev"
+          target="_blank"
+          rel="noreferrer"
+          className="text-primary hover:underline"
+        >
+          Void Overflow
+        </a>
       </p>
     </footer>
   );
