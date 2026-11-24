@@ -41,8 +41,12 @@ www.{$SITE_ADDRESS:localhost} {
 	# service name. The edge Caddy resolves names across a network shared by every stack
 	# on the machine, where `app` is whatever won the race to be called that.
 	#
+	# That is the edge as a container - compose.edge.yml. An edge that runs on the host
+	# itself cannot resolve container names at all, so there APP_HOST is 127.0.0.1 and
+	# the upstream is the loopback port docker-compose.yml publishes.
+	#
 	# PORT is the app's, not Caddy's, and both read it from the same .env - so moving the
 	# app is one edit rather than four that have to agree. Caddy substitutes {$PORT}
 	# textually before parsing, so it is as valid here as in a site address.
-	reverse_proxy outmine:{$PORT:3000}
+	reverse_proxy {$APP_HOST:outmine}:{$PORT:3000}
 }

@@ -54,6 +54,11 @@ services:
     # moving the app broke the healthcheck and the edge's upstream at the same time.
     expose:
       - "${PORT:-3000}"
+    # For an edge Caddy that runs on the host rather than in a container - it sees no
+    # container names, only this. Loopback only: nothing outside the machine reaches it,
+    # and an edge on the shared network ignores it. See APP_HOST in caddy/sites/outmine.caddy.
+    ports:
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
     healthcheck:
       test: ["CMD", "bun", "-e", "process.exit(await fetch('http://localhost:${PORT:-3000}/health').then(r => r.ok ? 0 : 1).catch(() => 1))"]
       interval: 30s
